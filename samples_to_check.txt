@@ -1,0 +1,809 @@
+===== qa | line 741 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def average(numbers):
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+OUTPUT:
+The function returns the average of a list of numbers, or 0 for an empty list. It returns 0 for an empty list, so it never divides by zero. Otherwise it divides the sum by the number of items.
+
+===== qa | line 619 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def merge_sorted(a, b):
+    result = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+    return result + a[i:] + b[j:]
+
+OUTPUT:
+The function merges two sorted lists into one sorted list. It compares the first unused item of both lists, takes the smaller one, and adds whatever is left at the end.
+
+===== qa | line 436 =====
+INSTRUCTION: Write three assert tests for the function `average`.
+
+INPUT:
+def average(numbers):
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+OUTPUT:
+assert average([2, 4, 6]) == 4.0
+assert average([]) == 0
+assert average([5, 10]) == 7.5
+
+===== qa | line 983 =====
+INSTRUCTION: Create a Python function named `from_binary` that converts a binary text to a whole number.
+
+INPUT:
+Example: from_binary('101') should return 5
+
+OUTPUT:
+def from_binary(text):
+    value = 0
+    for digit in text:
+        value = value * 2 + int(digit)
+    return value
+
+===== qa | line 205 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def parse_query(query):
+    result = {}
+    for pair in query.split("&"):
+        key, value = pair.split("=")
+        result[key] = value
+    return result
+
+OUTPUT:
+The function turns a query string such as a=1&b=2 into a dictionary. It splits the text at `&` to get the pairs, then splits each pair at `=`. All values stay text.
+
+===== qa | line 29 =====
+INSTRUCTION: Write three assert tests for the function `sort_by_value`.
+
+INPUT:
+def sort_by_value(data):
+    return dict(sorted(data.items(), key=lambda item: item[1]))
+
+OUTPUT:
+assert sort_by_value({'a': 3, 'b': 1}) == {'b': 1, 'a': 3}
+assert sort_by_value({'x': 1}) == {'x': 1}
+assert sort_by_value({'p': 5, 'q': 2, 'r': 4}) == {'q': 2, 'r': 4, 'p': 5}
+
+===== qa | line 482 =====
+INSTRUCTION: Write a Python function called `count_char` that counts how often a character appears in a text.
+
+INPUT:
+Example: count_char('banana', 'a') should return 3
+
+OUTPUT:
+def count_char(text, target):
+    count = 0
+    for char in text:
+        if char == target:
+            count += 1
+    return count
+
+===== qa | line 639 =====
+INSTRUCTION: Write a Python function called `snake_to_camel` that converts snake_case text to camelCase.
+
+INPUT:
+Example: snake_to_camel('user_name') should return 'userName'
+
+OUTPUT:
+def snake_to_camel(name):
+    parts = name.split("_")
+    result = parts[0]
+    for part in parts[1:]:
+        result += part.capitalize()
+    return result
+
+===== qa | line 672 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def bubble_sort(numbers):
+    numbers = numbers.copy()
+    for i in range(len(numbers)):
+        for j in range(len(numbers) - 1 - i):
+            if numbers[j] > numbers[j + 1]:
+                numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+    return numbers
+
+OUTPUT:
+The function sorts a list of numbers with bubble sort. It swaps neighbours that are in the wrong order. After each round, the biggest remaining number is at the end.
+
+===== qa | line 111 =====
+INSTRUCTION: Define a function `email_domain` in Python that returns the domain of an email address.
+
+INPUT:
+Example: email_domain('ravi@example.com') should return 'example.com'
+
+OUTPUT:
+def email_domain(email):
+    return email.split("@")[1]
+
+===== qa | line 20 =====
+INSTRUCTION: Write three assert tests for the function `digit_sum`.
+
+INPUT:
+def digit_sum(number):
+    total = 0
+    while number > 0:
+        total += number % 10
+        number //= 10
+    return total
+
+OUTPUT:
+assert digit_sum(503) == 8
+assert digit_sum(9) == 9
+assert digit_sum(1234) == 10
+
+===== qa | line 387 =====
+INSTRUCTION: Write three assert tests for the function `is_sorted`.
+
+INPUT:
+def is_sorted(numbers):
+    for i in range(len(numbers) - 1):
+        if numbers[i] > numbers[i + 1]:
+            return False
+    return True
+
+OUTPUT:
+assert is_sorted([1, 2, 2, 5]) is True
+assert is_sorted([3, 1]) is False
+assert is_sorted([]) is True
+
+===== qa | line 147 =====
+INSTRUCTION: Define a function `cart_total` in Python that returns the total price of a cart with items that have price and quantity.
+
+INPUT:
+Example: cart_total([{'price': 100, 'quantity': 2}, {'price': 50, 'quantity': 1}]) should return 250
+
+OUTPUT:
+def cart_total(cart):
+    total = 0
+    for item in cart:
+        total += item["price"] * item["quantity"]
+    return total
+
+===== qa | line 732 =====
+INSTRUCTION: Create a Python function named `fill_template` that replaces placeholders such as {name} in a template with values.
+
+INPUT:
+Example: fill_template('Hi {name}', {'name': 'Asha'}) should return 'Hi Asha'
+
+OUTPUT:
+def fill_template(template, values):
+    for key, value in values.items():
+        template = template.replace("{" + key + "}", str(value))
+    return template
+
+===== qa | line 477 =====
+INSTRUCTION: Define a function `number_range` in Python that returns the difference between the largest and smallest number in a list.
+
+INPUT:
+Example: number_range([4, 10, 1]) should return 9
+
+OUTPUT:
+def number_range(numbers):
+    return max(numbers) - min(numbers)
+
+===== qa | line 150 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def flatten(nested):
+    result = []
+    for inner in nested:
+        for item in inner:
+            result.append(item)
+    return result
+
+OUTPUT:
+The function turns a nested list into one flat list. The outer loop takes each inner list, and the inner loop adds its items one by one.
+
+===== qa | line 503 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def is_palindrome(text):
+    text = text.lower()
+    return text == text[::-1]
+
+OUTPUT:
+The function checks whether a text is a palindrome, ignoring capital letters. It turns the text to lowercase and compares it with its reversed version.
+
+===== qa | line 798 =====
+INSTRUCTION: Write three assert tests for the function `count_char`.
+
+INPUT:
+def count_char(text, target):
+    count = 0
+    for char in text:
+        if char == target:
+            count += 1
+    return count
+
+OUTPUT:
+assert count_char('banana', 'a') == 3
+assert count_char('Hello', 'h') == 0
+assert count_char('mississippi', 's') == 4
+
+===== qa | line 945 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def snake_to_camel(name):
+    parts = name.split("_")
+    result = parts[0]
+    for part in parts[1:]:
+        result += part.capitalize()
+    return result
+
+OUTPUT:
+The function converts snake_case text to camelCase. It splits the name at each underscore, keeps the first part, and starts every later part with a capital letter.
+
+===== qa | line 580 =====
+INSTRUCTION: Explain what this Python function does.
+
+INPUT:
+def make_dict(keys, values):
+    return dict(zip(keys, values))
+
+OUTPUT:
+The function creates a dictionary from a list of keys and a list of values. `zip()` pairs each key with the value at the same position. Extra items in the longer list are ignored.
+
+===== reasoning | line 577 =====
+INSTRUCTION: Find the bug, explain the cause and give the fix.
+
+INPUT:
+numbers = [10, 20, 30]
+print(numbers[3])
+
+OUTPUT:
+The list has 3 items at positions 0, 1 and 2. Position 3 does not exist, so Python raises an `IndexError`. To get the last item, use `numbers[2]` or `numbers[-1]`.
+
+===== reasoning | line 1193 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def common_prefix(first, second):
+    result = ""
+    for a, b in zip(first, second):
+        if a != b:
+            break
+        result += a
+    return result
+
+common_prefix('flower', 'flow')
+
+OUTPUT:
+The function finds the longest common start of two texts. It compares the letters in pairs and stops at the first difference. So `common_prefix('flower', 'flow')` returns `'flow'`.
+
+===== reasoning | line 109 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def product(numbers):
+    result = 1
+    for n in numbers:
+        result *= n
+    return result
+
+product([7])
+
+OUTPUT:
+The function multiplies all numbers in a list. It starts at 1 and multiplies by each number. Starting at 0 would always give 0. So `product([7])` returns `7`.
+
+===== reasoning | line 606 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def is_valid_email(email):
+    parts = email.split("@")
+    if len(parts) != 2 or not parts[0]:
+        return False
+    return "." in parts[1]
+
+is_valid_email('@example.com')
+
+OUTPUT:
+The function checks whether an email address has one @ and a dot after it. It splits the text at `@`. There must be exactly two parts, a name before the `@`, and a dot in the second part. This is only a simple check. So `is_valid_email('@example.com')` returns `False`.
+
+===== reasoning | line 272 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def is_sorted(numbers):
+    for i in range(len(numbers) - 1):
+        if numbers[i] > numbers[i + 1]:
+            return False
+    return True
+
+is_sorted([1, 2, 2, 5])
+
+OUTPUT:
+The function checks whether a list is sorted from low to high. It compares each number with the next one. If any number is bigger than the next, the list is not sorted. So `is_sorted([1, 2, 2, 5])` returns `True`.
+
+===== reasoning | line 257 =====
+INSTRUCTION: Find and fix the bug. The function should do this: it checks whether a password has at least 8 characters, a digit and a capital letter.
+
+INPUT:
+def is_strong_password(password):
+    has_digit = any(char.isdigit() for char in password)
+    has_upper = any(char.isupper() for char in password)
+    return len(password) >= 8 and has_digit or has_upper
+
+OUTPUT:
+The bug is in the line `return len(password) >= 8 and has_digit or has_upper`. It should be `return len(password) >= 8 and has_digit and has_upper`. With the bug, `is_strong_password('secret123')` returns `True`, but the correct result is `False`.
+
+Fixed code:
+def is_strong_password(password):
+    has_digit = any(char.isdigit() for char in password)
+    has_upper = any(char.isupper() for char in password)
+    return len(password) >= 8 and has_digit and has_upper
+
+===== reasoning | line 1116 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def common_items(first, second):
+    result = []
+    for item in first:
+        if item in second and item not in result:
+            result.append(item)
+    return result
+
+common_items(['a'], ['b'])
+
+OUTPUT:
+The function returns the values that appear in both lists, without duplicates. It keeps an item when it is also in the second list and was not added before. So `common_items(['a'], ['b'])` returns `[]`.
+
+===== reasoning | line 275 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def caesar(text, shift):
+    result = ""
+    for char in text:
+        if "a" <= char <= "z":
+            position = (ord(char) - ord("a") + shift) % 26
+            result += chr(position + ord("a"))
+        else:
+            result += char
+    return result
+
+caesar('abc', 1)
+
+OUTPUT:
+The function encodes a text with a Caesar shift, changing only lowercase letters. It turns each letter into a position from 0 to 25, adds the shift, and uses `% 26` to start again after z. So `caesar('abc', 1)` returns `'bcd'`.
+
+===== reasoning | line 656 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def is_anagram(first, second):
+    return sorted(first.lower()) == sorted(second.lower())
+
+is_anagram('cat', 'car')
+
+OUTPUT:
+The function checks whether two words are anagrams. Two words are anagrams when their sorted letters are the same. So `is_anagram('cat', 'car')` returns `False`.
+
+===== reasoning | line 364 =====
+INSTRUCTION: Find and fix the bug. The function should do this: it groups words by their first letter in a dictionary.
+
+INPUT:
+def group_by_first_letter(words):
+    groups = {}
+    for word in words:
+        letter = word[-1]
+        if letter not in groups:
+            groups[letter] = []
+        groups[letter].append(word)
+    return groups
+
+OUTPUT:
+The bug is in the line `letter = word[-1]`. It should be `letter = word[0]`. With the bug, `group_by_first_letter(['apple', 'ant', 'bat'])` returns `{'e': ['apple'], 't': ['ant', 'bat']}`, but the correct result is `{'a': ['apple', 'ant'], 'b': ['bat']}`.
+
+Fixed code:
+def group_by_first_letter(words):
+    groups = {}
+    for word in words:
+        letter = word[0]
+        if letter not in groups:
+            groups[letter] = []
+        groups[letter].append(word)
+    return groups
+
+===== reasoning | line 26 =====
+INSTRUCTION: What does this code print? Explain step by step.
+
+INPUT:
+numbers = [5, 2, 9]
+result = numbers.sort()
+print(result)
+
+OUTPUT:
+`sort()` changes the list in place and returns `None`. That `None` is stored in `result`. The code prints `None`. Use `sorted(numbers)` to get a new sorted list.
+
+===== reasoning | line 1154 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+factorial(5)
+
+OUTPUT:
+The function returns the factorial of a number. It starts at 1 and multiplies by every number from 2 up to n. So `factorial(5)` returns `120`.
+
+===== reasoning | line 187 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def bubble_sort(numbers):
+    numbers = numbers.copy()
+    for i in range(len(numbers)):
+        for j in range(len(numbers) - 1 - i):
+            if numbers[j] > numbers[j + 1]:
+                numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+    return numbers
+
+bubble_sort([3, 2, 1, 0])
+
+OUTPUT:
+The function sorts a list of numbers with bubble sort. It swaps neighbours that are in the wrong order. After each round, the biggest remaining number is at the end. So `bubble_sort([3, 2, 1, 0])` returns `[0, 1, 2, 3]`.
+
+===== reasoning | line 231 =====
+INSTRUCTION: Find and fix the bug. The function should do this: it returns the total price of a cart with items that have price and quantity.
+
+INPUT:
+def cart_total(cart):
+    total = 0
+    for item in cart:
+        total += item["price"]
+    return total
+
+OUTPUT:
+The bug is in the line `total += item["price"]`. It should be `total += item["price"] * item["quantity"]`. With the bug, `cart_total([{'price': 100, 'quantity': 2}, {'price': 50, 'quantity': 1}])` returns `150`, but the correct result is `250`.
+
+Fixed code:
+def cart_total(cart):
+    total = 0
+    for item in cart:
+        total += item["price"] * item["quantity"]
+    return total
+
+===== reasoning | line 383 =====
+INSTRUCTION: What does this code print? Explain step by step.
+
+INPUT:
+def add(item, items=[]):
+    items.append(item)
+    return items
+
+add(1)
+print(add(2))
+
+OUTPUT:
+The default list is created only once, when the function is defined. Both calls use the same list. The first call adds 1 and the second adds 2. The code prints `[1, 2]`.
+
+===== reasoning | line 161 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def split_even_odd(numbers):
+    even = []
+    odd = []
+    for n in numbers:
+        if n % 2 == 0:
+            even.append(n)
+        else:
+            odd.append(n)
+    return even, odd
+
+split_even_odd([1, 2, 3, 4])
+
+OUTPUT:
+The function splits numbers into two lists, even and odd. It checks the remainder of dividing by 2 and puts each number in the matching list. So `split_even_odd([1, 2, 3, 4])` returns `([2, 4], [1, 3])`.
+
+===== reasoning | line 1110 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def sort_records(records, key):
+    return sorted(records, key=lambda record: record[key])
+
+sort_records([{'n': 'b'}, {'n': 'a'}], 'n')
+
+OUTPUT:
+The function sorts a list of dictionaries by a given key. `sorted()` calls the small function on each record and orders the records by the value it returns. So `sort_records([{'n': 'b'}, {'n': 'a'}], 'n')` returns `[{'n': 'a'}, {'n': 'b'}]`.
+
+===== reasoning | line 801 =====
+INSTRUCTION: Find the bug, explain the cause and give the fix.
+
+INPUT:
+def show():
+    print(count)
+    count = 5
+
+count = 1
+show()
+
+OUTPUT:
+`count` is assigned inside the function, so Python treats it as a local variable there. It is printed before it has a value, which raises an `UnboundLocalError`. Pass `count` as an argument, or give the local variable a different name.
+
+===== reasoning | line 682 =====
+INSTRUCTION: What does this call return? Explain why.
+
+INPUT:
+def make_dict(keys, values):
+    return dict(zip(keys, values))
+
+make_dict([], [])
+
+OUTPUT:
+The function creates a dictionary from a list of keys and a list of values. `zip()` pairs each key with the value at the same position. Extra items in the longer list are ignored. So `make_dict([], [])` returns `{}`.
+
+===== reasoning | line 1131 =====
+INSTRUCTION: Find and fix the bug. The function should do this: it returns the squares of all numbers in a list.
+
+INPUT:
+def square_all(numbers):
+    return [n * 2 for n in numbers]
+
+OUTPUT:
+The bug is in the line `return [n * 2 for n in numbers]`. It should be `return [n ** 2 for n in numbers]`. With the bug, `square_all([1, 2, 3])` returns `[2, 4, 6]`, but the correct result is `[1, 4, 9]`.
+
+Fixed code:
+def square_all(numbers):
+    return [n ** 2 for n in numbers]
+
+===== extraction | line 1172 =====
+INSTRUCTION: List the services that returned status 500 or higher as a JSON list. Return an empty list if there are none.
+
+INPUT:
+service=payments status=503
+service=users status=500
+service=auth status=404
+service=payments status=500
+
+OUTPUT:
+["payments", "users"]
+
+===== extraction | line 185 =====
+INSTRUCTION: Extract the service name and status code as JSON with the keys `service` and `status`.
+
+INPUT:
+service=inventory request_id=r-1430 status=503 time=4572ms
+
+OUTPUT:
+{"service": "inventory", "status": 503}
+
+===== extraction | line 566 =====
+INSTRUCTION: Extract the value of `debug` from the config.
+
+INPUT:
+host = 'db.internal.example'
+port = 8000
+debug = True
+timeout = 61
+
+OUTPUT:
+True
+
+===== extraction | line 448 =====
+INSTRUCTION: Extract the function name and its parameters as JSON with the keys `name` and `parameters`.
+
+INPUT:
+def remove_punctuation(text):
+    result = ""
+    for char in text:
+        if char.isalnum() or char.isspace():
+            result += char
+    return result
+
+OUTPUT:
+{"name": "remove_punctuation", "parameters": ["text"]}
+
+===== extraction | line 582 =====
+INSTRUCTION: Extract the service name and status code as JSON with the keys `service` and `status`.
+
+INPUT:
+service=email request_id=r-9280 status=500 time=2174ms
+
+OUTPUT:
+{"service": "email", "status": 500}
+
+===== extraction | line 1022 =====
+INSTRUCTION: Extract the service name and status code as JSON with the keys `service` and `status`.
+
+INPUT:
+service=users request_id=r-9281 status=200 time=3233ms
+
+OUTPUT:
+{"service": "users", "status": 200}
+
+===== extraction | line 401 =====
+INSTRUCTION: Extract the names of all imported modules as a JSON list.
+
+INPUT:
+import math
+import random
+from typing import Optional
+
+print('done')
+
+OUTPUT:
+["math", "random", "typing"]
+
+===== extraction | line 135 =====
+INSTRUCTION: List the services that returned status 500 or higher as a JSON list. Return an empty list if there are none.
+
+INPUT:
+service=email status=404
+service=users status=500
+service=payments status=503
+service=users status=500
+
+OUTPUT:
+["users", "payments"]
+
+===== extraction | line 780 =====
+INSTRUCTION: Extract the function name and its parameters as JSON with the keys `name` and `parameters`.
+
+INPUT:
+def shorten(text, limit):
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "..."
+
+OUTPUT:
+{"name": "shorten", "parameters": ["text", "limit"]}
+
+===== extraction | line 31 =====
+INSTRUCTION: Extract the error type, file, line and function from the traceback as JSON.
+
+INPUT:
+Traceback (most recent call last):
+  File "search.py", line 120, in send_email
+FileNotFoundError: [Errno 2] No such file or directory: 'data.csv'
+
+OUTPUT:
+{"error": "FileNotFoundError", "file": "search.py", "line": 120, "function": "send_email"}
+
+===== extraction | line 273 =====
+INSTRUCTION: Extract the names of all imported modules as a JSON list.
+
+INPUT:
+import random
+import datetime
+from collections import Counter
+
+print('ok')
+
+OUTPUT:
+["random", "datetime", "collections"]
+
+===== extraction | line 638 =====
+INSTRUCTION: Extract the request ID from the log line. If it is missing, return `Not found`.
+
+INPUT:
+service=auth status=500 time=741ms
+
+OUTPUT:
+Not found
+
+===== extraction | line 841 =====
+INSTRUCTION: Extract the request ID from the log line. If it is missing, return `Not found`.
+
+INPUT:
+service=search request_id=r-6724 status=404 time=1600ms
+
+OUTPUT:
+r-6724
+
+===== extraction | line 476 =====
+INSTRUCTION: Extract the function name and its parameters as JSON with the keys `name` and `parameters`.
+
+INPUT:
+def split_even_odd(numbers):
+    even = []
+    odd = []
+    for n in numbers:
+        if n % 2 == 0:
+            even.append(n)
+        else:
+            odd.append(n)
+    return even, odd
+
+OUTPUT:
+{"name": "split_even_odd", "parameters": ["numbers"]}
+
+===== extraction | line 260 =====
+INSTRUCTION: Turn this requirements file into JSON, with package names as keys and versions as values.
+
+INPUT:
+fastapi==2.24.0
+numpy==2.6.8
+flask==1.23.6
+
+OUTPUT:
+{"fastapi": "2.24.0", "numpy": "2.6.8", "flask": "1.23.6"}
+
+===== extraction | line 980 =====
+INSTRUCTION: Extract the date, level and message from the log line as JSON.
+
+INPUT:
+2026-02-21 20:02:19 | WARNING | email.py | disk almost full
+
+OUTPUT:
+{"date": "2026-02-21", "level": "WARNING", "message": "disk almost full"}
+
+===== extraction | line 1099 =====
+INSTRUCTION: Extract the date, level and message from the log line as JSON.
+
+INPUT:
+2026-11-26 07:43:44 | INFO | email.py | job started
+
+OUTPUT:
+{"date": "2026-11-26", "level": "INFO", "message": "job started"}
+
+===== extraction | line 86 =====
+INSTRUCTION: Extract the function name and its parameters as JSON with the keys `name` and `parameters`.
+
+INPUT:
+def caesar(text, shift):
+    result = ""
+    for char in text:
+        if "a" <= char <= "z":
+            position = (ord(char) - ord("a") + shift) % 26
+            result += chr(position + ord("a"))
+        else:
+            result += char
+    return result
+
+OUTPUT:
+{"name": "caesar", "parameters": ["text", "shift"]}
+
+===== extraction | line 352 =====
+INSTRUCTION: Extract the value of `host` from the config.
+
+INPUT:
+host = '10.0.0.8'
+port = 6379
+debug = False
+timeout = 42
+
+OUTPUT:
+10.0.0.8
+
+===== extraction | line 1184 =====
+INSTRUCTION: Turn this requirements file into JSON, with package names as keys and versions as values.
+
+INPUT:
+redis==1.24.8
+fastapi==2.12.3
+uvicorn==1.1.8
+
+OUTPUT:
+{"redis": "1.24.8", "fastapi": "2.12.3", "uvicorn": "1.1.8"}
+

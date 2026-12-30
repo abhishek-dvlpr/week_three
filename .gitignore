@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# PyCharm
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Training checkpoints
+checkpoints/
+
+# Same adapter as the .bin file
+adapters/*.safetensors
+
+# Zip files
+*.zip
+
+# Logs
+*.log
